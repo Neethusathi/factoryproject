@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Machine List</title>
+</head>
+<body>
+    <h1>Machines</h1>
+    <p>Logged in as: {{ request.user.username }}</p>
+
+    <a href="{% url 'machine_create' %}">Add New Machine</a>
+    <br><br>
+
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Type</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+        {% for machine in machines %}
+        <tr>
+            <td>{{ machine.id }}</td>
+            <td>{{ machine.name }}</td>
+            <td>{{ machine.type }}</td>
+            <td>{{ machine.status }}</td>
+            <td>
+                <a href="{% url 'machine_update' machine.id %}">Edit</a>
+                |
+                <a href="{% url 'machine_delete' machine.id %}">Delete</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Methods List</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav>
+  <div class="nav-wrapper teal">
+    <a href="#" class="brand-logo center">Factory Management</a>
+  </div>
+</nav>
+
+<div class="container" style="margin-top: 30px;">
+    <h4>Methods</h4>
+    <p>Logged in as: {{ request.user.username }}</p>
+
+    <a href="{% url 'method_create' %}" class="waves-effect waves-light btn">Add Method</a>
+
+    <table class="highlight" style="margin-top:20px;">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Description</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for method in methods %}
+            <tr>
+                <td>{{ method.name }}</td>
+                <td>{{ method.description }}</td>
+                <td>
+                    <a href="{% url 'method_update' method.id %}" class="waves-effect waves-light btn-small blue">Edit</a>
+                    <a href="{% url 'method_delete' method.id %}" class="waves-effect waves-light btn-small red">Delete</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="3">No methods found.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+</body>
+</html>

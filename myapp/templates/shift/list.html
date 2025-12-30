@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Shift List</title>
+</head>
+<body>
+    <h2>Shifts</h2>
+    <a href="{% url 'shift_create' %}">Add New Shift</a>
+    <ul>
+        {% for shift in shifts %}
+            <li>{{ shift.name }} -
+                <a href="{% url 'shift_update' shift.id %}">Edit</a> |
+                <a href="{% url 'shift_delete' shift.id %}">Delete</a>
+            </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

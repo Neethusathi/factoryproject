@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Method</title>
+</head>
+<body>
+    <h1>Create New Method</h1>
+
+    <!-- Show logged-in user -->
+    {% if user.is_authenticated %}
+        <p>Logged in as: {{ user.username }}</p>
+    {% endif %}
+
+    <!-- Form -->
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Save</button>
+    </form>
+
+    <!-- Link back to method list -->
+    <a href="{% url 'method_list' %}">Back to Method List</a>
+</body>
+</html>

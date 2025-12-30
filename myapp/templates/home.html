@@ -1,0 +1,10 @@
+{% extends 'login.html' %}
+
+{% block content %}
+<h2>Home</h2>
+
+<ul>
+    <li><a href="{% url 'man_list' %}">Man List</a></li>
+    <li><a href="{% url 'method_list' %}">Method List</a></li>
+</ul>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Man List</title>
+</head>
+<body>
+
+<h2>Man List</h2>
+
+<p>Welcome, {{ request.user.username }}</p>
+
+<a href="{% url 'man_create' %}">➕ Add New Man</a>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for man in men %}
+    <tr>
+        <td>{{ man.id }}</td>
+        <td>{{ man.name }}</td>
+        <td>
+            <a href="{% url 'man_update' man.id %}">Edit</a> |
+            <a href="{% url 'man_delete' man.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="3">No records found</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

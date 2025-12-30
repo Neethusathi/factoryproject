@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Man Form</title>
+</head>
+<body>
+
+<h2>Man Form</h2>
+
+<p>Logged in as: {{ request.user.username }}</p>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <button type="submit">Save</button>
+</form>
+
+<br>
+<a href="{% url 'man_list' %}">Back to Man List</a>
+
+</body>
+</html>

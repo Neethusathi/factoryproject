@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Delete Man</title>
+</head>
+<body>
+
+<h2>Confirm Delete</h2>
+
+<p>Are you sure you want to delete <strong>{{ man.name }}</strong>?</p>
+
+<form method="post">
+    {% csrf_token %}
+    <button type="submit">Yes, Delete</button>
+    <a href="{% url 'man_list' %}">Cancel</a>
+</form>
+
+</body>
+</html>
